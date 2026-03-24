@@ -8,8 +8,23 @@ function createGrid(numberOfSquares) {
   for (let i = 0; i < numberOfSquares; i++) {
     const div = document.createElement("div");
     div.style.width = `calc(100%/${perRow})`;
+
     div.addEventListener("mouseenter", () => {
-      div.classList.add("hover");
+      if (!div.dataset.color) {
+        const r = Math.floor(Math.random() * 255);
+        const g = Math.floor(Math.random() * 255);
+        const b = Math.floor(Math.random() * 255);
+        div.dataset.color = `rgb(${r}, ${g}, ${b})`;
+        div.style.backgroundColor = div.dataset.color;
+      }
+
+      let opacity = Number(div.dataset.opacity) || 0;
+
+      if (opacity < 1) {
+        opacity += 0.1;
+        div.dataset.opacity = opacity;
+        div.style.opacity = opacity;
+      }
     });
 
     div.addEventListener("mouseleave", () => {
