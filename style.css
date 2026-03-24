@@ -1,0 +1,21 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  margin: 1rem auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: 800px;
+}
+
+.container__item {
+  width: 48px;
+  aspect-ratio: 1/1;
+  background-color: #131313;
+}
